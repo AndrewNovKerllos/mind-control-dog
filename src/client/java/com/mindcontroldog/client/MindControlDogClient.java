@@ -7,14 +7,21 @@ import com.mindcontroldog.client.render.ShandongPersonRenderer;
 import com.mindcontroldog.client.render.TanZhanRenderer;
 import com.mindcontroldog.client.render.ZhangChenyuRenderer;
 import com.mindcontroldog.registry.ModEntities;
+import com.mindcontroldog.registry.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.particle.WaterDropParticle;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class MindControlDogClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ParticleProviderRegistry.getInstance().register(
+			ModParticles.WHITE_WATER_DROPLET,
+			WaterDropParticle.Provider::new
+		);
 		ModelLayerRegistry.registerModelLayer(
 			MindControlDogModel.LAYER_LOCATION,
 			MindControlDogModel::createBodyLayer

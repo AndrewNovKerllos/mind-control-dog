@@ -6,6 +6,7 @@ import com.mindcontroldog.registry.ModBlocks;
 import com.mindcontroldog.registry.ModEffects;
 import com.mindcontroldog.registry.ModEntities;
 import com.mindcontroldog.registry.ModItems;
+import com.mindcontroldog.registry.ModParticles;
 import com.mindcontroldog.registry.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -23,6 +24,7 @@ public class MindControlDogMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModSounds.initialize();
+		ModParticles.initialize();
 		ModEffects.initialize();
 		ModBlocks.initialize();
 		ModEntities.initialize();

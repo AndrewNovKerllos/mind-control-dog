@@ -1,7 +1,7 @@
 package com.mindcontroldog.effect;
 
 import com.mindcontroldog.registry.ModEffects;
-import net.minecraft.core.particles.ParticleTypes;
+import com.mindcontroldog.registry.ModParticles;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -10,16 +10,16 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * Edging ("寸止") status effect:
  * - Deals 0.5 armor-bypassing damage every 1 second (20 ticks) until death.
- * - Continuously emits red heart particles (ParticleTypes.HEART) around the afflicted entity.
+ * - Periodically emits white water droplet particles around the afflicted entity.
  * - Immediately cancelled whenever Satisfied ("满足") is active.
  */
 public class EdgingMobEffect extends MobEffect {
 	public static final int DAMAGE_INTERVAL_TICKS = 20; // 1 second
 	public static final float DAMAGE_PER_SECOND = 0.5F;
-	private static final int HEART_PARTICLE_INTERVAL_TICKS = 8;
+	private static final int DROPLET_PARTICLE_INTERVAL_TICKS = 30; // 1.5 seconds
 
 	public EdgingMobEffect() {
-		super(MobEffectCategory.HARMFUL, 0xE62244, ParticleTypes.HEART);
+		super(MobEffectCategory.HARMFUL, 0xFFFFFF, ModParticles.WHITE_WATER_DROPLET);
 	}
 
 	@Override
@@ -35,13 +35,13 @@ public class EdgingMobEffect extends MobEffect {
 		}
 
 		int tick = entity.tickCount;
-		if (tick % HEART_PARTICLE_INTERVAL_TICKS == 0) {
+		if (tick % DROPLET_PARTICLE_INTERVAL_TICKS == 0) {
 			level.sendParticles(
-				ParticleTypes.HEART,
+				ModParticles.WHITE_WATER_DROPLET,
 				entity.getX(),
 				entity.getY() + entity.getBbHeight() * 0.75D,
 				entity.getZ(),
-				2,
+				1,
 				0.35D,
 				0.35D,
 				0.35D,
