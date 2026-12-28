@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mindcontroldog:item/mind_control_dog_spawn_egg"
+  }
+}

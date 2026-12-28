@@ -1,0 +1,193 @@
+package com.mindcontroldog.registry;
+
+import com.mindcontroldog.MindControlDogMod;
+import com.mindcontroldog.item.MindControlDeviceItem;
+import com.mindcontroldog.item.RedSausageItem;
+import com.mindcontroldog.item.ScallionWrapItem;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.Consumables;
+
+public final class ModItems {
+	public static final Identifier MIND_CONTROL_DEVICE_ID = MindControlDogMod.id("mind_control_device");
+	public static final ResourceKey<Item> MIND_CONTROL_DEVICE_KEY =
+		ResourceKey.create(Registries.ITEM, MIND_CONTROL_DEVICE_ID);
+
+	public static final Identifier RED_SAUSAGE_ID = MindControlDogMod.id("red_sausage");
+	public static final ResourceKey<Item> RED_SAUSAGE_KEY =
+		ResourceKey.create(Registries.ITEM, RED_SAUSAGE_ID);
+
+	public static final Identifier SCALLION_WRAP_ID = MindControlDogMod.id("scallion_wrap");
+	public static final ResourceKey<Item> SCALLION_WRAP_KEY =
+		ResourceKey.create(Registries.ITEM, SCALLION_WRAP_ID);
+
+	public static final Identifier ASUS_TIANXUAN_LAPTOP_ID = ModBlocks.ASUS_TIANXUAN_LAPTOP_ID;
+	public static final ResourceKey<Item> ASUS_TIANXUAN_LAPTOP_KEY =
+		ResourceKey.create(Registries.ITEM, ASUS_TIANXUAN_LAPTOP_ID);
+
+	public static final Identifier MIND_CONTROL_DOG_SPAWN_EGG_ID = MindControlDogMod.id("mind_control_dog_spawn_egg");
+	public static final ResourceKey<Item> MIND_CONTROL_DOG_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, MIND_CONTROL_DOG_SPAWN_EGG_ID);
+
+	public static final Identifier TAN_ZHAN_SPAWN_EGG_ID = MindControlDogMod.id("tan_zhan_spawn_egg");
+	public static final ResourceKey<Item> TAN_ZHAN_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, TAN_ZHAN_SPAWN_EGG_ID);
+
+	public static final Identifier ZHANG_CHENYU_SPAWN_EGG_ID = MindControlDogMod.id("zhang_chenyu_spawn_egg");
+	public static final ResourceKey<Item> ZHANG_CHENYU_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, ZHANG_CHENYU_SPAWN_EGG_ID);
+
+	public static final Identifier SHANDONG_PERSON_SPAWN_EGG_ID = MindControlDogMod.id("shandong_person_spawn_egg");
+	public static final ResourceKey<Item> SHANDONG_PERSON_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, SHANDONG_PERSON_SPAWN_EGG_ID);
+
+	public static final Identifier MIND_CONTROL_DOG_TAB_ID = MindControlDogMod.id("mind_control_dog");
+	public static final ResourceKey<CreativeModeTab> MIND_CONTROL_DOG_TAB_KEY =
+		ResourceKey.create(Registries.CREATIVE_MODE_TAB, MIND_CONTROL_DOG_TAB_ID);
+
+	public static final Item MIND_CONTROL_DEVICE = Registry.register(
+		BuiltInRegistries.ITEM,
+		MIND_CONTROL_DEVICE_ID,
+		new MindControlDeviceItem(
+			new Item.Properties()
+				.setId(MIND_CONTROL_DEVICE_KEY)
+				.stacksTo(1)
+				.rarity(Rarity.RARE)
+		)
+	);
+
+	public static final Item RED_SAUSAGE = Registry.register(
+		BuiltInRegistries.ITEM,
+		RED_SAUSAGE_ID,
+		new RedSausageItem(
+			new Item.Properties()
+				.setId(RED_SAUSAGE_KEY)
+				.stacksTo(1)
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item SCALLION_WRAP = Registry.register(
+		BuiltInRegistries.ITEM,
+		SCALLION_WRAP_ID,
+		new ScallionWrapItem(
+			new Item.Properties()
+				.setId(SCALLION_WRAP_KEY)
+				.food(ScallionWrapItem.FOOD_PROPERTIES, Consumables.DEFAULT_FOOD)
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item ASUS_TIANXUAN_LAPTOP = Registry.register(
+		BuiltInRegistries.ITEM,
+		ASUS_TIANXUAN_LAPTOP_ID,
+		new BlockItem(
+			ModBlocks.ASUS_TIANXUAN_LAPTOP,
+			new Item.Properties()
+				.setId(ASUS_TIANXUAN_LAPTOP_KEY)
+				.useBlockDescriptionPrefix()
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item MIND_CONTROL_DOG_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		MIND_CONTROL_DOG_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(MIND_CONTROL_DOG_SPAWN_EGG_KEY)
+				.spawns(ModEntities.MIND_CONTROL_DOG)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
+	public static final Item TAN_ZHAN_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		TAN_ZHAN_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(TAN_ZHAN_SPAWN_EGG_KEY)
+				.spawns(ModEntities.TAN_ZHAN)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
+	public static final Item ZHANG_CHENYU_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ZHANG_CHENYU_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(ZHANG_CHENYU_SPAWN_EGG_KEY)
+				.spawns(ModEntities.ZHANG_CHENYU)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
+	public static final Item SHANDONG_PERSON_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		SHANDONG_PERSON_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(SHANDONG_PERSON_SPAWN_EGG_KEY)
+				.spawns(ModEntities.SHANDONG_PERSON)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
+	public static final CreativeModeTab MIND_CONTROL_DOG_TAB = Registry.register(
+		BuiltInRegistries.CREATIVE_MODE_TAB,
+		MIND_CONTROL_DOG_TAB_KEY,
+		FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(MIND_CONTROL_DEVICE))
+			.title(Component.translatable("itemGroup.mindcontroldog.main"))
+			.displayItems((params, output) -> {
+				output.accept(MIND_CONTROL_DEVICE);
+				output.accept(RED_SAUSAGE);
+				output.accept(SCALLION_WRAP);
+				output.accept(ASUS_TIANXUAN_LAPTOP);
+				output.accept(MIND_CONTROL_DOG_SPAWN_EGG);
+				output.accept(TAN_ZHAN_SPAWN_EGG);
+				output.accept(ZHANG_CHENYU_SPAWN_EGG);
+				output.accept(SHANDONG_PERSON_SPAWN_EGG);
+			})
+			.build()
+	);
+
+	private ModItems() {
+	}
+
+	public static void initialize() {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+			.register(entries -> entries.accept(MIND_CONTROL_DEVICE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+			.register(entries -> entries.accept(MIND_CONTROL_DEVICE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+			.register(entries -> {
+				entries.accept(RED_SAUSAGE);
+				entries.accept(SCALLION_WRAP);
+			});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+			.register(entries -> entries.accept(ASUS_TIANXUAN_LAPTOP));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
+			.register(entries -> {
+				entries.accept(MIND_CONTROL_DOG_SPAWN_EGG);
+				entries.accept(TAN_ZHAN_SPAWN_EGG);
+				entries.accept(ZHANG_CHENYU_SPAWN_EGG);
+				entries.accept(SHANDONG_PERSON_SPAWN_EGG);
+			});
+	}
+}

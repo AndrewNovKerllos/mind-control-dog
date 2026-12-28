@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north,screen_mode=closed":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_closed" },
+    "facing=east,screen_mode=closed":   { "model": "mindcontroldog:block/asus_tianxuan_laptop_closed", "y": 90 },
+    "facing=south,screen_mode=closed":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_closed", "y": 180 },
+    "facing=west,screen_mode=closed":   { "model": "mindcontroldog:block/asus_tianxuan_laptop_closed", "y": 270 },
+
+    "facing=north,screen_mode=desktop": { "model": "mindcontroldog:block/asus_tianxuan_laptop_desktop" },
+    "facing=east,screen_mode=desktop":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_desktop", "y": 90 },
+    "facing=south,screen_mode=desktop": { "model": "mindcontroldog:block/asus_tianxuan_laptop_desktop", "y": 180 },
+    "facing=west,screen_mode=desktop":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_desktop", "y": 270 },
+
+    "facing=north,screen_mode=yellow":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_yellow" },
+    "facing=east,screen_mode=yellow":   { "model": "mindcontroldog:block/asus_tianxuan_laptop_yellow", "y": 90 },
+    "facing=south,screen_mode=yellow":  { "model": "mindcontroldog:block/asus_tianxuan_laptop_yellow", "y": 180 },
+    "facing=west,screen_mode=yellow":   { "model": "mindcontroldog:block/asus_tianxuan_laptop_yellow", "y": 270 }
+  }
+}

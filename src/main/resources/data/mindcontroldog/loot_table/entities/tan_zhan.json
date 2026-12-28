@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mindcontroldog:mind_control_device"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mindcontroldog:entities/tan_zhan"
+}

@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.mindcontroldog.mixin.client",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"FirstPersonHandsAndItemsRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

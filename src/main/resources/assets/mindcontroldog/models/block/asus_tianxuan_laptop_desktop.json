@@ -1,0 +1,182 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mindcontroldog:block/asus_laptop_lid",
+    "lid": "mindcontroldog:block/asus_laptop_lid",
+    "keyboard": "mindcontroldog:block/asus_laptop_keyboard",
+    "chassis": "mindcontroldog:block/asus_laptop_chassis",
+    "screen": "mindcontroldog:block/asus_laptop_screen_desktop"
+  },
+  "display": {
+    "gui": {
+      "rotation": [ 28, 142, 0 ],
+      "translation": [ 0, 1.8, 0 ],
+      "scale": [ 0.72, 0.72, 0.72 ]
+    },
+    "ground": {
+      "rotation": [ 0, 0, 0 ],
+      "translation": [ 0, 2.0, 0 ],
+      "scale": [ 0.45, 0.45, 0.45 ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [ 68, 135, 0 ],
+      "translation": [ 0, 2.0, 1.0 ],
+      "scale": [ 0.42, 0.42, 0.42 ]
+    },
+    "firstperson_righthand": {
+      "rotation": [ 12, 145, 0 ],
+      "translation": [ 0, 2.5, 0 ],
+      "scale": [ 0.45, 0.45, 0.45 ]
+    }
+  },
+  "elements": [
+    {
+      "name": "rubber_feet_fl",
+      "from": [ 1.6, 0.0, 2.1 ],
+      "to": [ 3.6, 0.3, 3.3 ],
+      "faces": {
+        "north": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "west":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 8, 4, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "rubber_feet_fr",
+      "from": [ 12.4, 0.0, 2.1 ],
+      "to": [ 14.4, 0.3, 3.3 ],
+      "faces": {
+        "north": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "west":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 8, 4, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "rubber_feet_bl",
+      "from": [ 1.6, 0.0, 11.2 ],
+      "to": [ 3.6, 0.3, 12.4 ],
+      "faces": {
+        "north": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "west":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 8, 4, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "rubber_feet_br",
+      "from": [ 12.4, 0.0, 11.2 ],
+      "to": [ 14.4, 0.3, 12.4 ],
+      "faces": {
+        "north": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 8, 4, 9 ], "texture": "#chassis" },
+        "west":  { "uv": [ 0, 8, 3, 9 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 8, 4, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "base_chassis",
+      "from": [ 1.0, 0.3, 1.5 ],
+      "to": [ 15.0, 1.4, 12.2 ],
+      "faces": {
+        "north": { "uv": [ 0, 0, 16, 2 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 2, 16, 4 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 4, 16, 6 ], "texture": "#chassis" },
+        "west":  { "uv": [ 0, 2, 16, 4 ], "texture": "#chassis" },
+        "up":    { "uv": [ 0, 0, 16, 16 ], "rotation": 180, "texture": "#keyboard" },
+        "down":  { "uv": [ 0, 8, 16, 12 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "keyboard_keys_glow",
+      "from": [ 1.7, 1.4, 5.2 ],
+      "to": [ 14.3, 1.56, 10.6 ],
+      "light_emission": 10,
+      "faces": {
+        "north": { "uv": [ 1, 9, 15, 10 ], "texture": "#keyboard" },
+        "east":  { "uv": [ 1, 2.5, 2, 10.5 ], "texture": "#keyboard" },
+        "south": { "uv": [ 1, 2.5, 15, 3.5 ], "texture": "#keyboard" },
+        "west":  { "uv": [ 14, 2.5, 15, 10.5 ], "texture": "#keyboard" },
+        "up":    { "uv": [ 0.8, 2.4, 15.2, 10.5 ], "rotation": 180, "texture": "#keyboard" }
+      }
+    },
+    {
+      "name": "rear_cooling_bumper",
+      "from": [ 1.4, 0.35, 12.2 ],
+      "to": [ 14.6, 1.45, 13.4 ],
+      "faces": {
+        "east":  { "uv": [ 0, 5, 3, 7 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 4, 16, 7 ], "texture": "#chassis" },
+        "west":  { "uv": [ 13, 5, 16, 7 ], "texture": "#chassis" },
+        "up":    { "uv": [ 0, 6, 16, 8 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 9, 16, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "hinge_left",
+      "from": [ 2.6, 1.25, 11.6 ],
+      "to": [ 4.8, 2.05, 12.4 ],
+      "faces": {
+        "north": { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" },
+        "east":  { "uv": [ 6, 9, 8, 11 ], "texture": "#chassis" },
+        "south": { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" },
+        "west":  { "uv": [ 6, 9, 8, 11 ], "texture": "#chassis" },
+        "up":    { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "hinge_right",
+      "from": [ 11.2, 1.25, 11.6 ],
+      "to": [ 13.4, 2.05, 12.4 ],
+      "faces": {
+        "north": { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" },
+        "east":  { "uv": [ 6, 9, 8, 11 ], "texture": "#chassis" },
+        "south": { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" },
+        "west":  { "uv": [ 6, 9, 8, 11 ], "texture": "#chassis" },
+        "up":    { "uv": [ 6, 9, 10, 11 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "open_lid_shell",
+      "from": [ 1.0, 1.6, 11.8 ],
+      "to": [ 15.0, 10.6, 12.4 ],
+      "rotation": { "angle": 22.5, "axis": "x", "origin": [ 8.0, 1.6, 11.8 ] },
+      "faces": {
+        "north": { "uv": [ 0, 12, 16, 16 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 0, 1.5, 16 ], "texture": "#chassis" },
+        "south": { "uv": [ 0, 0, 16, 16 ], "texture": "#lid" },
+        "west":  { "uv": [ 0, 0, 1.5, 16 ], "texture": "#chassis" },
+        "up":    { "uv": [ 0, 0, 16, 1.5 ], "texture": "#chassis" },
+        "down":  { "uv": [ 0, 0, 16, 1.5 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "webcam_notch",
+      "from": [ 6.2, 10.1, 11.72 ],
+      "to": [ 9.8, 10.75, 12.38 ],
+      "rotation": { "angle": 22.5, "axis": "x", "origin": [ 8.0, 1.6, 11.8 ] },
+      "faces": {
+        "north": { "uv": [ 5, 12, 11, 13.5 ], "texture": "#chassis" },
+        "east":  { "uv": [ 0, 0, 1, 1 ], "texture": "#chassis" },
+        "south": { "uv": [ 5, 0, 11, 1.5 ], "texture": "#lid" },
+        "west":  { "uv": [ 0, 0, 1, 1 ], "texture": "#chassis" },
+        "up":    { "uv": [ 0, 0, 6, 1 ], "texture": "#chassis" }
+      }
+    },
+    {
+      "name": "active_screen_panel",
+      "from": [ 1.55, 2.35, 11.7 ],
+      "to": [ 14.45, 10.05, 11.8 ],
+      "rotation": { "angle": 22.5, "axis": "x", "origin": [ 8.0, 1.6, 11.8 ] },
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": { "uv": [ 0, 0, 16, 16 ], "texture": "#screen" }
+      }
+    }
+  ]
+}

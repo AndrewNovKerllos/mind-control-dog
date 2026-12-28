@@ -1,0 +1,6 @@
+{
+  "parent": "mindcontroldog:block/asus_tianxuan_laptop_desktop",
+  "textures": {
+    "screen": "mindcontroldog:block/asus_laptop_screen_yellow"
+  }
+}

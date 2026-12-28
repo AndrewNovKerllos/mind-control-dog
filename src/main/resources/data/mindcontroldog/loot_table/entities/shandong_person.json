@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mindcontroldog:scallion_wrap"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "mindcontroldog:entities/shandong_person"
+}

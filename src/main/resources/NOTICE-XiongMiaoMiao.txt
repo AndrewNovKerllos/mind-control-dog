@@ -1,0 +1,1 @@
+Original mod code under MIT. Xiong Miao Miao rig, texture and animation data adapted from user-supplied Custom OpenYSM Rig, All Rights Reserved.

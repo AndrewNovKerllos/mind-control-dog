@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mindcontroldog:item/mind_control_device"
+  }
+}
