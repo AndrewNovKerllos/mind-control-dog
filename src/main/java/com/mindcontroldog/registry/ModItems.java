@@ -1,6 +1,8 @@
 package com.mindcontroldog.registry;
 
 import com.mindcontroldog.MindControlDogMod;
+import com.mindcontroldog.item.GaokaoPaperItem;
+import com.mindcontroldog.item.GjnCabinItem;
 import com.mindcontroldog.item.MindControlDeviceItem;
 import com.mindcontroldog.item.RedSausageItem;
 import com.mindcontroldog.item.ScallionWrapItem;
@@ -51,6 +53,22 @@ public final class ModItems {
 	public static final ResourceKey<Item> ASUS_TIANXUAN_LAPTOP_KEY =
 		ResourceKey.create(Registries.ITEM, ASUS_TIANXUAN_LAPTOP_ID);
 
+	public static final Identifier PC_4060_ID = ModBlocks.PC_4060_ID;
+	public static final ResourceKey<Item> PC_4060_KEY =
+		ResourceKey.create(Registries.ITEM, PC_4060_ID);
+
+	public static final Identifier PC_MONITOR_ID = ModBlocks.PC_MONITOR_ID;
+	public static final ResourceKey<Item> PC_MONITOR_KEY =
+		ResourceKey.create(Registries.ITEM, PC_MONITOR_ID);
+
+	public static final Identifier GAOKAO_PAPER_ID = ModBlocks.GAOKAO_PAPER_ID;
+	public static final ResourceKey<Item> GAOKAO_PAPER_KEY =
+		ResourceKey.create(Registries.ITEM, GAOKAO_PAPER_ID);
+
+	public static final Identifier GJN_CABIN_ID = MindControlDogMod.id("gjn_cabin");
+	public static final ResourceKey<Item> GJN_CABIN_KEY =
+		ResourceKey.create(Registries.ITEM, GJN_CABIN_ID);
+
 	public static final Identifier MIND_CONTROL_DOG_SPAWN_EGG_ID = MindControlDogMod.id("mind_control_dog_spawn_egg");
 	public static final ResourceKey<Item> MIND_CONTROL_DOG_SPAWN_EGG_KEY =
 		ResourceKey.create(Registries.ITEM, MIND_CONTROL_DOG_SPAWN_EGG_ID);
@@ -70,6 +88,10 @@ public final class ModItems {
 	public static final Identifier YI_SHU_SPAWN_EGG_ID = MindControlDogMod.id("yi_shu_spawn_egg");
 	public static final ResourceKey<Item> YI_SHU_SPAWN_EGG_KEY =
 		ResourceKey.create(Registries.ITEM, YI_SHU_SPAWN_EGG_ID);
+
+	public static final Identifier GUO_JIANING_SPAWN_EGG_ID = MindControlDogMod.id("guo_jianing_spawn_egg");
+	public static final ResourceKey<Item> GUO_JIANING_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, GUO_JIANING_SPAWN_EGG_ID);
 
 	public static final Identifier MIND_CONTROL_DOG_TAB_ID = MindControlDogMod.id("mind_control_dog");
 	public static final ResourceKey<CreativeModeTab> MIND_CONTROL_DOG_TAB_KEY =
@@ -168,6 +190,53 @@ public final class ModItems {
 		)
 	);
 
+	public static final Item PC_4060 = Registry.register(
+		BuiltInRegistries.ITEM,
+		PC_4060_ID,
+		new BlockItem(
+			ModBlocks.PC_4060,
+			new Item.Properties()
+				.setId(PC_4060_KEY)
+				.useBlockDescriptionPrefix()
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item PC_MONITOR = Registry.register(
+		BuiltInRegistries.ITEM,
+		PC_MONITOR_ID,
+		new BlockItem(
+			ModBlocks.PC_MONITOR,
+			new Item.Properties()
+				.setId(PC_MONITOR_KEY)
+				.useBlockDescriptionPrefix()
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item GAOKAO_PAPER = Registry.register(
+		BuiltInRegistries.ITEM,
+		GAOKAO_PAPER_ID,
+		new GaokaoPaperItem(
+			ModBlocks.GAOKAO_PAPER,
+			new Item.Properties()
+				.setId(GAOKAO_PAPER_KEY)
+				.useBlockDescriptionPrefix()
+				.rarity(Rarity.UNCOMMON)
+		)
+	);
+
+	public static final Item GJN_CABIN = Registry.register(
+		BuiltInRegistries.ITEM,
+		GJN_CABIN_ID,
+		new GjnCabinItem(
+			new Item.Properties()
+				.setId(GJN_CABIN_KEY)
+				.stacksTo(16)
+				.rarity(Rarity.RARE)
+		)
+	);
+
 	public static final Item MIND_CONTROL_DOG_SPAWN_EGG = Registry.register(
 		BuiltInRegistries.ITEM,
 		MIND_CONTROL_DOG_SPAWN_EGG_ID,
@@ -223,6 +292,17 @@ public final class ModItems {
 		)
 	);
 
+	public static final Item GUO_JIANING_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		GUO_JIANING_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(GUO_JIANING_SPAWN_EGG_KEY)
+				.spawns(ModEntities.GUO_JIANING)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
 	public static final CreativeModeTab MIND_CONTROL_DOG_TAB = Registry.register(
 		BuiltInRegistries.CREATIVE_MODE_TAB,
 		MIND_CONTROL_DOG_TAB_KEY,
@@ -236,11 +316,16 @@ public final class ModItems {
 				output.accept(HAHA_COIN);
 				output.accept(HUMANITY);
 				output.accept(ASUS_TIANXUAN_LAPTOP);
+				output.accept(PC_4060);
+				output.accept(PC_MONITOR);
+				output.accept(GAOKAO_PAPER);
+				output.accept(GJN_CABIN);
 				output.accept(MIND_CONTROL_DOG_SPAWN_EGG);
 				output.accept(TAN_ZHAN_SPAWN_EGG);
 				output.accept(ZHANG_CHENYU_SPAWN_EGG);
 				output.accept(SHANDONG_PERSON_SPAWN_EGG);
 				output.accept(YI_SHU_SPAWN_EGG);
+				output.accept(GUO_JIANING_SPAWN_EGG);
 			})
 			.build()
 	);
@@ -250,7 +335,10 @@ public final class ModItems {
 
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-			.register(entries -> entries.accept(MIND_CONTROL_DEVICE));
+			.register(entries -> {
+				entries.accept(MIND_CONTROL_DEVICE);
+				entries.accept(GJN_CABIN);
+			});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
 			.register(entries -> entries.accept(MIND_CONTROL_DEVICE));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
@@ -262,9 +350,15 @@ public final class ModItems {
 			.register(entries -> {
 				entries.accept(HAHA_COIN);
 				entries.accept(HUMANITY);
+				entries.accept(GAOKAO_PAPER);
 			});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
-			.register(entries -> entries.accept(ASUS_TIANXUAN_LAPTOP));
+			.register(entries -> {
+				entries.accept(ASUS_TIANXUAN_LAPTOP);
+				entries.accept(PC_4060);
+				entries.accept(PC_MONITOR);
+				entries.accept(GAOKAO_PAPER);
+			});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
 			.register(entries -> {
 				entries.accept(MIND_CONTROL_DOG_SPAWN_EGG);
@@ -272,6 +366,7 @@ public final class ModItems {
 				entries.accept(ZHANG_CHENYU_SPAWN_EGG);
 				entries.accept(SHANDONG_PERSON_SPAWN_EGG);
 				entries.accept(YI_SHU_SPAWN_EGG);
+				entries.accept(GUO_JIANING_SPAWN_EGG);
 			});
 	}
 }

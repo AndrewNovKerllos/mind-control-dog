@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.mindcontroldog.ice.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "IceSound"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

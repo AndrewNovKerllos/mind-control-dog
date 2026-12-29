@@ -1,0 +1,6 @@
+{
+  "parent": "mindcontroldog:block/pc_monitor_base",
+  "textures": {
+    "screen": "mindcontroldog:block/pc_monitor_screen_desktop"
+  }
+}

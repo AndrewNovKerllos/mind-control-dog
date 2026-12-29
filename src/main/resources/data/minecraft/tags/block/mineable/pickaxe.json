@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "mindcontroldog:asus_tianxuan_laptop",
-    "mindcontroldog:cloud_speaker"
+    "mindcontroldog:cloud_speaker",
+    "mindcontroldog:pc_4060",
+    "mindcontroldog:pc_monitor"
   ]
 }

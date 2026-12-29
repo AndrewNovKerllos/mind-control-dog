@@ -8,6 +8,7 @@ import com.mindcontroldog.registry.ModEntities;
 import com.mindcontroldog.registry.ModItems;
 import com.mindcontroldog.registry.ModParticles;
 import com.mindcontroldog.registry.ModSounds;
+import com.mindcontroldog.registry.ModStructures;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -29,6 +30,7 @@ public class MindControlDogMod implements ModInitializer {
 		ModBlocks.initialize();
 		ModEntities.initialize();
 		ModItems.initialize();
+		ModStructures.initialize();
 		HostileMobTargeting.initialize();
 		RedSausageEffectManager.initialize();
 		LOGGER.info("Mind Control Dog mod initialized for Minecraft 26.4.1!");

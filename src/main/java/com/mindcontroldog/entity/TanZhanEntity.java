@@ -4,6 +4,8 @@ import com.mindcontroldog.block.AsusLaptopBlock;
 import com.mindcontroldog.registry.ModBlocks;
 import com.mindcontroldog.registry.ModEntities;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -30,12 +32,14 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -71,6 +75,7 @@ public class TanZhanEntity extends PathfinderMob {
 	public static final double DETECT_RADIUS = 14.0D;
 	public static final double CREATURE_TRIGGER_RADIUS = 3.0D;
 	public static final double RIVAL_RANGE = 20.0D;
+	public static final double GJN_SABOTAGE_RANGE = 30.0D;
 	public static final float EXPLOSION_RADIUS = 6.0F;
 	public static final float EXPLOSION_DAMAGE = 50.0F;
 	public static final int SUMMON_DOG_COUNT = 3;
@@ -84,6 +89,7 @@ public class TanZhanEntity extends PathfinderMob {
 	private boolean hasSummonedDogs;
 	private int totalSummonedDogs;
 	private boolean equipmentInitialized;
+	private int gjnSabotageLeaveTicks;
 
 	public TanZhanEntity(EntityType<? extends TanZhanEntity> entityType, Level level) {
 		super(entityType, level);
@@ -101,14 +107,16 @@ public class TanZhanEntity extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, true, 16));
-		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.85D));
-		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 12.0F));
-		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+		this.goalSelector.addGoal(1, new SabotageGjnComputerGoal(this));
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, true, 16));
+		this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.85D));
+		this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 12.0F));
+		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
 
 		this.targetSelector.addGoal(1, new TanZhanRivalZhangTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-		this.targetSelector.addGoal(3, new HurtByTargetGoal(this, MindControlDogEntity.class));
+		this.targetSelector.addGoal(2, new TanZhanRivalGjnTargetGoal(this));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, true));
+		this.targetSelector.addGoal(4, new HurtByTargetGoal(this, MindControlDogEntity.class));
 	}
 
 	@Override
@@ -167,6 +175,10 @@ public class TanZhanEntity extends PathfinderMob {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
+
+		if (this.gjnSabotageLeaveTicks > 0) {
+			this.gjnSabotageLeaveTicks--;
+		}
 
 		if (!this.equipmentInitialized) {
 			if (this.getMainHandItem().isEmpty()) {
@@ -533,6 +545,192 @@ public class TanZhanEntity extends PathfinderMob {
 		@Override
 		protected double getFollowDistance() {
 			return RIVAL_RANGE;
+		}
+	}
+
+	/**
+	 * When Tan Zhan is within 30 blocks of Guo Jianing at night while GJN is watching the yellow screen,
+	 * Tan Zhan mind-controls GJN's PC to black screen and leaves the scene.
+	 */
+	private static final class SabotageGjnComputerGoal extends Goal {
+		private final TanZhanEntity tanZhan;
+		@Nullable
+		private GuoJianingEntity victim;
+		private int channelTicks;
+		private boolean sabotaged;
+		private int leaveTicks;
+		private int repathTicks;
+
+		SabotageGjnComputerGoal(TanZhanEntity tanZhan) {
+			this.tanZhan = tanZhan;
+			this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+		}
+
+		@Override
+		public boolean canUse() {
+			if (this.tanZhan.gjnSabotageLeaveTicks > 0) {
+				return false;
+			}
+			if (!(this.tanZhan.level() instanceof ServerLevel level)) {
+				return false;
+			}
+			if (!GuoJianingEntity.isNightTime(level)) {
+				return false;
+			}
+			AABB box = this.tanZhan.getBoundingBox().inflate(GJN_SABOTAGE_RANGE);
+			double maxDistSq = GJN_SABOTAGE_RANGE * GJN_SABOTAGE_RANGE;
+			this.victim = level.getEntitiesOfClass(
+					GuoJianingEntity.class,
+					box,
+					gjn -> gjn.isAlive()
+						&& gjn.isWatchingNsfw()
+						&& !gjn.isSabotagedTonight()
+						&& this.tanZhan.distanceToSqr(gjn) <= maxDistSq
+				)
+				.stream()
+				.min(Comparator.comparingDouble(this.tanZhan::distanceToSqr))
+				.orElse(null);
+			return this.victim != null;
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			if (this.victim == null || !this.victim.isAlive()) {
+				return false;
+			}
+			if (!this.sabotaged) {
+				return this.tanZhan.level() instanceof ServerLevel level
+					&& GuoJianingEntity.isNightTime(level)
+					&& this.victim.isWatchingNsfw()
+					&& !this.victim.isSabotagedTonight()
+					&& this.tanZhan.distanceToSqr(this.victim) <= (GJN_SABOTAGE_RANGE + 4.0D) * (GJN_SABOTAGE_RANGE + 4.0D);
+			}
+			return this.leaveTicks > 0
+				&& this.tanZhan.distanceToSqr(this.victim) < (GJN_SABOTAGE_RANGE + 6.0D) * (GJN_SABOTAGE_RANGE + 6.0D);
+		}
+
+		@Override
+		public void start() {
+			this.channelTicks = 0;
+			this.sabotaged = false;
+			this.leaveTicks = 0;
+			this.repathTicks = 0;
+			if (this.tanZhan.getTarget() == this.victim) {
+				this.tanZhan.setTarget(null);
+			}
+			this.tanZhan.getNavigation().stop();
+		}
+
+		@Override
+		public void stop() {
+			this.victim = null;
+			this.sabotaged = false;
+			this.leaveTicks = 0;
+		}
+
+		@Override
+		public void tick() {
+			if (!(this.tanZhan.level() instanceof ServerLevel level) || this.victim == null) {
+				return;
+			}
+			if (this.tanZhan.getTarget() == this.victim) {
+				this.tanZhan.setTarget(null);
+			}
+
+			if (!this.sabotaged) {
+				BlockPos monPos = this.victim.getMonitorPos();
+				Vec3 targetPoint = monPos != null
+					? Vec3.atCenterOf(monPos)
+					: this.victim.getBoundingBox().getCenter();
+				this.tanZhan.getNavigation().stop();
+				this.tanZhan.getLookControl().setLookAt(targetPoint.x, targetPoint.y, targetPoint.z);
+
+				if (this.channelTicks == 0) {
+					level.playSound(
+						null,
+						this.tanZhan.getX(),
+						this.tanZhan.getY(),
+						this.tanZhan.getZ(),
+						SoundEvents.BEACON_ACTIVATE,
+						SoundSource.HOSTILE,
+						0.95F,
+						1.5F
+					);
+				}
+				if (this.channelTicks % 4 == 0) {
+					spawnMindControlBeam(level, this.tanZhan.getEyePosition(), targetPoint);
+				}
+
+				this.channelTicks++;
+				if (this.channelTicks >= 16) {
+					this.tanZhan.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
+					spawnMindControlBeam(level, this.tanZhan.getEyePosition(), targetPoint);
+					level.sendParticles(
+						ParticleTypes.ELECTRIC_SPARK,
+						targetPoint.x,
+						targetPoint.y + 0.15D,
+						targetPoint.z,
+						16,
+						0.35D,
+						0.35D,
+						0.35D,
+						0.12D
+					);
+					level.playSound(
+						null,
+						targetPoint.x,
+						targetPoint.y,
+						targetPoint.z,
+						SoundEvents.BEACON_DEACTIVATE,
+						SoundSource.HOSTILE,
+						1.0F,
+						0.75F
+					);
+					this.victim.onSabotagedByTanZhan(level, this.tanZhan);
+					this.sabotaged = true;
+					this.leaveTicks = 100;
+					this.repathTicks = 0;
+					this.tanZhan.gjnSabotageLeaveTicks = 160;
+				}
+			} else {
+				this.leaveTicks--;
+				if (--this.repathTicks <= 0 || this.tanZhan.getNavigation().isDone()) {
+					this.repathTicks = 15;
+					Vec3 away = DefaultRandomPos.getPosAway(this.tanZhan, 18, 7, this.victim.position());
+					if (away != null) {
+						this.tanZhan.getNavigation().moveTo(away.x, away.y, away.z, 1.25D);
+					}
+				}
+			}
+		}
+	}
+
+	private static final class TanZhanRivalGjnTargetGoal extends NearestAttackableTargetGoal<GuoJianingEntity> {
+		private final TanZhanEntity tanZhan;
+
+		TanZhanRivalGjnTargetGoal(TanZhanEntity tanZhan) {
+			super(
+				tanZhan,
+				GuoJianingEntity.class,
+				5,
+				true,
+				false,
+				(target, level) -> !(GuoJianingEntity.isNightTime(level)
+					&& target instanceof GuoJianingEntity gjn
+					&& gjn.isWatchingNsfw()
+					&& !gjn.isSabotagedTonight())
+			);
+			this.tanZhan = tanZhan;
+		}
+
+		@Override
+		public boolean canUse() {
+			return this.tanZhan.gjnSabotageLeaveTicks <= 0 && super.canUse();
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return this.tanZhan.gjnSabotageLeaveTicks <= 0 && super.canContinueToUse();
 		}
 	}
 }

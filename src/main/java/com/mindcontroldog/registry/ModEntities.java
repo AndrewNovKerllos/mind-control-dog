@@ -1,6 +1,7 @@
 package com.mindcontroldog.registry;
 
 import com.mindcontroldog.MindControlDogMod;
+import com.mindcontroldog.entity.GuoJianingEntity;
 import com.mindcontroldog.entity.MindControlDogEntity;
 import com.mindcontroldog.entity.ShandongPersonEntity;
 import com.mindcontroldog.entity.TanZhanEntity;
@@ -41,6 +42,10 @@ public final class ModEntities {
 	public static final Identifier YI_SHU_ID = MindControlDogMod.id("yi_shu");
 	public static final ResourceKey<EntityType<?>> YI_SHU_KEY =
 		ResourceKey.create(Registries.ENTITY_TYPE, YI_SHU_ID);
+
+	public static final Identifier GUO_JIANING_ID = MindControlDogMod.id("guo_jianing");
+	public static final ResourceKey<EntityType<?>> GUO_JIANING_KEY =
+		ResourceKey.create(Registries.ENTITY_TYPE, GUO_JIANING_ID);
 
 	public static final EntityType<MindControlDogEntity> MIND_CONTROL_DOG = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE,
@@ -102,6 +107,16 @@ public final class ModEntities {
 			.build(YI_SHU_KEY)
 	);
 
+	public static final EntityType<GuoJianingEntity> GUO_JIANING = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		GUO_JIANING_ID,
+		EntityType.Builder.of(GuoJianingEntity::new, MobCategory.CREATURE)
+			.sized(0.6F, 1.8F)
+			.eyeHeight(1.62F)
+			.clientTrackingRange(10)
+			.build(GUO_JIANING_KEY)
+	);
+
 	private ModEntities() {
 	}
 
@@ -110,6 +125,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(TAN_ZHAN, TanZhanEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ZHANG_CHENYU, ZhangChenyuEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SHANDONG_PERSON, ShandongPersonEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GUO_JIANING, GuoJianingEntity.createAttributes());
 		BiomeModifications.addSpawn(
 			BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.WINDSWEPT_HILLS),
 			MobCategory.CREATURE,

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,screen_mode=off": {
+      "model": "mindcontroldog:block/pc_monitor_off"
+    },
+    "facing=north,screen_mode=desktop": {
+      "model": "mindcontroldog:block/pc_monitor_desktop"
+    },
+    "facing=north,screen_mode=yellow": {
+      "model": "mindcontroldog:block/pc_monitor_yellow"
+    },
+    "facing=north,screen_mode=black_screen": {
+      "model": "mindcontroldog:block/pc_monitor_black_screen"
+    },
+    "facing=east,screen_mode=off": {
+      "model": "mindcontroldog:block/pc_monitor_off",
+      "y": 90
+    },
+    "facing=east,screen_mode=desktop": {
+      "model": "mindcontroldog:block/pc_monitor_desktop",
+      "y": 90
+    },
+    "facing=east,screen_mode=yellow": {
+      "model": "mindcontroldog:block/pc_monitor_yellow",
+      "y": 90
+    },
+    "facing=east,screen_mode=black_screen": {
+      "model": "mindcontroldog:block/pc_monitor_black_screen",
+      "y": 90
+    },
+    "facing=south,screen_mode=off": {
+      "model": "mindcontroldog:block/pc_monitor_off",
+      "y": 180
+    },
+    "facing=south,screen_mode=desktop": {
+      "model": "mindcontroldog:block/pc_monitor_desktop",
+      "y": 180
+    },
+    "facing=south,screen_mode=yellow": {
+      "model": "mindcontroldog:block/pc_monitor_yellow",
+      "y": 180
+    },
+    "facing=south,screen_mode=black_screen": {
+      "model": "mindcontroldog:block/pc_monitor_black_screen",
+      "y": 180
+    },
+    "facing=west,screen_mode=off": {
+      "model": "mindcontroldog:block/pc_monitor_off",
+      "y": 270
+    },
+    "facing=west,screen_mode=desktop": {
+      "model": "mindcontroldog:block/pc_monitor_desktop",
+      "y": 270
+    },
+    "facing=west,screen_mode=yellow": {
+      "model": "mindcontroldog:block/pc_monitor_yellow",
+      "y": 270
+    },
+    "facing=west,screen_mode=black_screen": {
+      "model": "mindcontroldog:block/pc_monitor_black_screen",
+      "y": 270
+    }
+  }
+}
