@@ -3,7 +3,7 @@
 	"id": "mindcontroldog",
 	"version": "${version}",
 	"name": "脑控狗 (Mind Control Dog)",
-	"description": "添加生物“熊喵喵”、“脑控狗”、“谈战”、“张宸宇”、“山洞人”，物品“施巴马”、“脑控装置”、“红肠”、“大葱卷饼”，以及功能方块“华硕天选壁垒7pro”。",
+	"description": "添加生物“熊喵喵”、“脑控狗”、“谈战”、“张宸宇”、“山洞人”，物品“施巴马”、“脑控装置”、“红肠”、“大葱卷饼”，以及功能方块“华硕天选壁垒7pro”。 新增67餐厅、杨宇杰、茗猫和汪警卫。",
 	"authors": [
 		"ZER0.&Wldmts1"
 	],
@@ -13,11 +13,13 @@
 	"entrypoints": {
 		"main": [
 			"com.mindcontroldog.MindControlDogMod",
-			"com.mindcontroldog.PandaPack"
+			"com.mindcontroldog.PandaPack",
+			"com.mindcontroldog.bistro.Bistro"
 		],
 		"client": [
 			"com.mindcontroldog.client.MindControlDogClient",
-			"com.mindcontroldog.client.PandaClient"
+			"com.mindcontroldog.client.PandaClient",
+			"com.mindcontroldog.bistro.DiningClient"
 		]
 	},
 	"mixins": [
@@ -25,7 +27,8 @@
 		{
 			"config": "mindcontroldog.client.mixins.json",
 			"environment": "client"
-		}
+		},
+		"bistro.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

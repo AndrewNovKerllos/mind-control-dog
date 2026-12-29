@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "key": {"I": "minecraft:iron_ingot", "C": "minecraft:coal_block"}, "pattern": [" I ", " I ", "CIC"], "result": {"id": "mindcontroldog:motor_oil"}}
