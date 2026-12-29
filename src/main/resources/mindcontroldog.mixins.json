@@ -3,7 +3,8 @@
 	"package": "com.mindcontroldog.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"MobAccessor"
+		"MobAccessor",
+		"SplashPotionFlamePandaMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

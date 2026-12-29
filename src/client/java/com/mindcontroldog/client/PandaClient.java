@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,10 +29,12 @@ public final class PandaClient implements ClientModInitializer {
 
 	public static final class Renderer extends MobRenderer<XiongMiaoMiao, State, PandaModel> {
 		private static final Identifier SKIN = MindControlDogMod.id("textures/entity/xiong_miao_miao.png");
+		private static final Identifier FLAME_SWORD_TEX = MindControlDogMod.id("textures/entity/flame_greatsword_3d.png");
 
 		public Renderer(EntityRendererProvider.Context context) {
 			super(context, new PandaModel(), 0.44F);
 			this.addLayer(new PandaMeshLayer(this));
+			this.addLayer(new FlameGreatswordLayer(this));
 		}
 
 		@Override
@@ -57,6 +60,9 @@ public final class PandaClient implements ClientModInitializer {
 				// Expand frustum bounds while driving the sports car (extra2) so the car never pops out.
 				return box.inflate(1.8D, 0.5D, 1.8D);
 			}
+			if (entity.flame()) {
+				return box.inflate(1.4D, 1.0D, 1.4D);
+			}
 			return box.inflate(0.5D, 0.3D, 0.5D);
 		}
 
@@ -73,6 +79,7 @@ public final class PandaClient implements ClientModInitializer {
 		public void extractRenderState(XiongMiaoMiao entity, State state, float partialTick) {
 			super.extractRenderState(entity, state, partialTick);
 			state.metal = entity.metal();
+			state.flame = entity.flame();
 			state.armed = entity.armed();
 			state.sitting = entity.isInSittingPose();
 			state.air = !entity.onGround();
@@ -114,10 +121,55 @@ public final class PandaClient implements ClientModInitializer {
 				);
 			}
 		}
+
+		private final class FlameGreatswordLayer extends RenderLayer<State, PandaModel> {
+			FlameGreatswordLayer(Renderer renderer) {
+				super(renderer);
+			}
+
+			@Override
+			public void submit(
+				PoseStack poseStack,
+				SubmitNodeCollector submitNodeCollector,
+				int packedLight,
+				State state,
+				float yRot,
+				float xRot
+			) {
+				if (!state.flame || state.deathTime > 0.0F || state.show > 0) {
+					return;
+				}
+				boolean bodyVisible = Renderer.this.isBodyVisible(state);
+				if (!bodyVisible && state.isInvisibleToPlayer) {
+					return;
+				}
+				int overlay = LivingEntityRenderer.getOverlayCoords(state, Renderer.this.getWhiteOverlayProgress(state));
+				int bladeColor = bodyVisible ? -1 : 654311423;
+				PandaModel.PoseSnapshot snapshot = PandaModel.PoseSnapshot.from(state);
+
+				// Pass 1: Heavy metallic broad greatsword blade, guard, grip & pommel
+				submitNodeCollector.submitCustomGeometry(
+					poseStack,
+					RenderTypes.entityCutout(FLAME_SWORD_TEX),
+					(pose, consumer) -> this.getParentModel().renderFlameGreatsword(
+						snapshot, pose, consumer, packedLight, overlay, bladeColor, false
+					)
+				);
+				// Pass 2: Full-bright glowing animated 3D flame sheath wrapping the blade
+				submitNodeCollector.submitCustomGeometry(
+					poseStack,
+					RenderTypes.entityTranslucent(FLAME_SWORD_TEX),
+					(pose, consumer) -> this.getParentModel().renderFlameGreatsword(
+						snapshot, pose, consumer, LightCoordsUtil.FULL_BRIGHT, overlay, bladeColor, true
+					)
+				);
+			}
+		}
 	}
 
 	static final class State extends LivingEntityRenderState {
 		boolean metal;
+		boolean flame;
 		boolean armed;
 		boolean sitting;
 		boolean air;

@@ -72,5 +72,12 @@
   "tooltip.mindcontroldog.humanity.effect": "持有後異鼠不會偷竊你的物品，並會主動攻擊攻擊你的生物",
   "message.mindcontroldog.yi_shu.stole": "[異鼠] 偷走了你的 %s，正在瘋狂逃跑！",
   "message.mindcontroldog.yi_shu.trade_need": "<異鼠> 需要 %s 個哈哈幣才能兌換 1 個「人性」（目前持有 %s/%s）",
-  "message.mindcontroldog.yi_shu.trade_success": "<異鼠> 交易成功！你獲得了「人性」！"
+  "message.mindcontroldog.yi_shu.trade_success": "<異鼠> 交易成功！你獲得了「人性」！",
+  "item.mindcontroldog.flame_greatsword": "火焰大劍",
+  "tooltip.mindcontroldog.flame_greatsword.desc": "14 點攻擊力，自帶火焰特效與火焰附加；由殺傻逼形態熊喵喵掉落",
+  "message.mindcontroldog.panda.form.normal": "普通形態",
+  "message.mindcontroldog.panda.form.metal": "硬漢形態",
+  "message.mindcontroldog.panda.form.flame": "殺傻逼形態",
+  "message.mindcontroldog.panda.switched": "[熊喵喵] 已切換為：%s",
+  "message.mindcontroldog.panda.no_other_form": "[熊喵喵] 尚未解鎖其他形態（鐵塊解鎖硬漢形態，岩漿塊解鎖殺傻逼形態；潛行+空手右鍵可坐下）"
 }

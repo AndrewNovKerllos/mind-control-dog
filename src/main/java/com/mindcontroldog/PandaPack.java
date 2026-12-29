@@ -1,6 +1,7 @@
 package com.mindcontroldog;
 
 import com.mindcontroldog.entity.XiongMiaoMiao;
+import com.mindcontroldog.item.FlameGreatswordItem;
 import com.mindcontroldog.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -58,6 +60,18 @@ public final class PandaPack implements ModInitializer {
 		)
 	);
 
+	public static final Item FLAME_GREATSWORD = Registry.register(
+		BuiltInRegistries.ITEM,
+		MindControlDogMod.id("flame_greatsword"),
+		new FlameGreatswordItem(
+			new Item.Properties()
+				.setId(ResourceKey.create(Registries.ITEM, MindControlDogMod.id("flame_greatsword")))
+				// 1.0 base + 3.0 (DIAMOND) + 10.0 = 14.0 exact attack damage
+				.sword(ToolMaterial.DIAMOND, 10.0F, -2.4F)
+				.rarity(Rarity.EPIC)
+		)
+	);
+
 	public static final Item EGG = Registry.register(
 		BuiltInRegistries.ITEM,
 		MindControlDogMod.id("xiong_miao_miao_spawn_egg"),
@@ -75,15 +89,17 @@ public final class PandaPack implements ModInitializer {
 			BiomeSelectors.includeByKey(Biomes.BAMBOO_JUNGLE),
 			MobCategory.CREATURE,
 			CAT,
-			25,
+			80,
 			1,
-			2
+			3
 		);
 
 		CreativeModeTabEvents.modifyOutputEvent(ModItems.MIND_CONTROL_DOG_TAB_KEY).register(output -> {
 			output.accept(TREAT);
+			output.accept(FLAME_GREATSWORD);
 			output.accept(EGG);
 		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> output.accept(FLAME_GREATSWORD));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(EGG));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> output.accept(TREAT));
 

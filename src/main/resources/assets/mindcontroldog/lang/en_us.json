@@ -72,5 +72,12 @@
   "tooltip.mindcontroldog.humanity.effect": "Carrying stops Yi Shu from stealing and makes it attack mobs that attack you",
   "message.mindcontroldog.yi_shu.stole": "[Yi Shu] Stole your %s and is sprinting away!",
   "message.mindcontroldog.yi_shu.trade_need": "<Yi Shu> Need %s Haha Coins to trade for 1 Humanity (currently %s/%s)",
-  "message.mindcontroldog.yi_shu.trade_success": "<Yi Shu> Trade complete! You received Humanity!"
+  "message.mindcontroldog.yi_shu.trade_success": "<Yi Shu> Trade complete! You received Humanity!",
+  "item.mindcontroldog.flame_greatsword": "Flame Greatsword",
+  "tooltip.mindcontroldog.flame_greatsword.desc": "14 attack damage with built-in flame effects and Fire Aspect; dropped by Kill-Fool Form Xiong Miao Miao",
+  "message.mindcontroldog.panda.form.normal": "Normal Form",
+  "message.mindcontroldog.panda.form.metal": "Hardman Form",
+  "message.mindcontroldog.panda.form.flame": "Kill-Fool Form",
+  "message.mindcontroldog.panda.switched": "[Xiong Miao Miao] Switched to: %s",
+  "message.mindcontroldog.panda.no_other_form": "[Xiong Miao Miao] No other forms unlocked yet (Iron Block: Hardman, Magma Block: Kill-Fool; Sneak + bare-hand right-click to sit)"
 }

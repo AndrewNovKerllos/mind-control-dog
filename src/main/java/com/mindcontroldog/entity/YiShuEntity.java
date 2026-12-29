@@ -67,7 +67,7 @@ public class YiShuEntity extends PathfinderMob {
 	public static final double FLEE_SAFE_DISTANCE = 60.0D;
 	public static final double FLEE_RESUME_DISTANCE = 8.0D;
 	public static final double PROTECT_RANGE = 28.0D;
-	public static final int STEAL_ITEM_COUNT = 3;
+	public static final int STEAL_ITEM_COUNT = 1;
 	public static final int TRADE_COIN_COST = 64;
 	public static final int FAST_ATTACK_INTERVAL = 10;
 
@@ -88,6 +88,7 @@ public class YiShuEntity extends PathfinderMob {
 	private final List<ItemStack> stolenItems = new ArrayList<>();
 	@Nullable
 	private UUID robbedPlayerUuid;
+	private boolean hasStolen;
 	private boolean waitingAfterEscape;
 	private int stealCooldownTicks;
 	private int nextShowTick = 40;
@@ -266,6 +267,10 @@ public class YiShuEntity extends PathfinderMob {
 			&& !this.waitingAfterEscape;
 	}
 
+	public boolean hasStolen() {
+		return this.hasStolen || !this.stolenItems.isEmpty();
+	}
+
 	public boolean isWaitingAfterEscape() {
 		return this.waitingAfterEscape && this.robbedPlayerUuid != null;
 	}
@@ -276,11 +281,11 @@ public class YiShuEntity extends PathfinderMob {
 	}
 
 	/**
-	 * Steals up to 3 items from the player (including worn armor).
+	 * Steals at most 1 item from the player (including worn armor).
 	 * Prioritizes Haha Coins and steals ALL Haha Coins in one go.
 	 */
 	public boolean stealItemsFrom(ServerLevel level, Player player) {
-		if (hasHumanity(player) || isHoldingHahaCoin(player)) {
+		if (this.hasStolen() || hasHumanity(player) || isHoldingHahaCoin(player)) {
 			return false;
 		}
 
@@ -374,8 +379,11 @@ public class YiShuEntity extends PathfinderMob {
 		}
 
 		player.inventoryMenu.broadcastChanges();
+		this.hasStolen = true;
 		this.robbedPlayerUuid = player.getUUID();
 		this.waitingAfterEscape = false;
+		this.setTarget(null);
+		this.setLastHurtByMob(null);
 		this.endShow();
 
 		level.playSound(
@@ -528,9 +536,23 @@ public class YiShuEntity extends PathfinderMob {
 	}
 
 	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		boolean hurt = super.hurtServer(level, source, amount);
+		if (hurt && this.hasStolen()) {
+			this.setLastHurtByMob(null);
+			if (source.getEntity() instanceof Player p && p.getUUID().equals(this.robbedPlayerUuid)) {
+				this.waitingAfterEscape = false;
+				this.endShow();
+			}
+		}
+		return hurt;
+	}
+
+	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		output.storeNullable("RobbedPlayer", UUIDUtil.CODEC, this.robbedPlayerUuid);
+		output.putBoolean("HasStolen", this.hasStolen);
 		output.putBoolean("WaitingAfterEscape", this.waitingAfterEscape);
 		output.putInt("StealCooldown", this.stealCooldownTicks);
 		if (!this.stolenItems.isEmpty()) {
@@ -547,6 +569,7 @@ public class YiShuEntity extends PathfinderMob {
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.robbedPlayerUuid = input.read("RobbedPlayer", UUIDUtil.CODEC).orElse(null);
+		this.hasStolen = input.getBooleanOr("HasStolen", false);
 		this.waitingAfterEscape = input.getBooleanOr("WaitingAfterEscape", false);
 		this.stealCooldownTicks = input.getIntOr("StealCooldown", 0);
 		this.stolenItems.clear();
@@ -554,6 +577,9 @@ public class YiShuEntity extends PathfinderMob {
 			if (!stack.isEmpty()) {
 				this.stolenItems.add(stack);
 			}
+		}
+		if (!this.stolenItems.isEmpty()) {
+			this.hasStolen = true;
 		}
 	}
 
@@ -729,7 +755,7 @@ public class YiShuEntity extends PathfinderMob {
 				}
 			}
 
-			if (this.yiShu.stealCooldownTicks > 0) {
+			if (this.yiShu.hasStolen() || this.yiShu.stealCooldownTicks > 0) {
 				return false;
 			}
 			Player target = findNearestStealablePlayer();
@@ -1055,12 +1081,12 @@ public class YiShuEntity extends PathfinderMob {
 
 		@Override
 		public boolean canUse() {
-			return !this.yiShu.isActivelyFleeing() && super.canUse();
+			return !this.yiShu.hasStolen() && !this.yiShu.isActivelyFleeing() && super.canUse();
 		}
 
 		@Override
 		public boolean canContinueToUse() {
-			return !this.yiShu.isActivelyFleeing() && super.canContinueToUse();
+			return !this.yiShu.hasStolen() && !this.yiShu.isActivelyFleeing() && super.canContinueToUse();
 		}
 	}
 }

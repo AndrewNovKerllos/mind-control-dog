@@ -39,6 +39,15 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 		"CarWheelRL",
 		"CarWheelRR"
 	};
+	private static final String[] RIGHT_HAND_CHAIN = {
+		"Root",
+		"AllBody",
+		"Body",
+		"UpperBody",
+		"RightArmBase",
+		"RightArm",
+		"RightHand"
+	};
 
 	private final Rig rig;
 
@@ -88,6 +97,140 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 		}
 	}
 
+	void renderFlameGreatsword(
+		PoseSnapshot snapshot,
+		PoseStack.Pose basePose,
+		VertexConsumer consumer,
+		int packedLight,
+		int packedOverlay,
+		int color,
+		boolean flameAuraPass
+	) {
+		if (!snapshot.flame || snapshot.deathTime > 0.0F || snapshot.show > 0 || this.rig.root == null) {
+			return;
+		}
+		PoseStack localStack = new PoseStack();
+		localStack.last().set(basePose);
+		Quaternionf rotScratch = new Quaternionf();
+		Vector3f posScratch = new Vector3f();
+		Vector3f normScratch = new Vector3f();
+
+		synchronized (this.rig) {
+			this.applyPose(snapshot);
+			for (String boneName : RIGHT_HAND_CHAIN) {
+				Bone bone = this.rig.parts.get(boneName);
+				if (bone == null || !bone.visible) {
+					return;
+				}
+				if (bone.x != 0.0F || bone.y != 0.0F || bone.z != 0.0F) {
+					localStack.translate(bone.x * INV_16, bone.y * INV_16, bone.z * INV_16);
+				}
+				if (bone.xRot != 0.0F || bone.yRot != 0.0F || bone.zRot != 0.0F) {
+					localStack.rotate(rotScratch.rotationZYX(bone.zRot, bone.yRot, bone.xRot));
+				}
+				if (bone.xScale != 1.0F || bone.yScale != 1.0F || bone.zScale != 1.0F) {
+					localStack.scale(bone.xScale, bone.yScale, bone.zScale);
+				}
+			}
+		}
+
+		// Position & angle the broad Flame Greatsword in the right paw so it rests heroically over the shoulder
+		// when idle/walking and sweeps cleanly forward during attacks.
+		localStack.translate(0.05F, 0.02F, -0.02F);
+		localStack.rotate(rotScratch.rotationZYX(-0.18F, 0.0F, -0.35F));
+
+		PoseStack.Pose pose = localStack.last();
+		if (!flameAuraPass) {
+			// Pommel (gunmetal)
+			emitBox(pose, consumer, -1.2F, 3.8F, -1.2F, 1.2F, 6.0F, 1.2F, 0.0F, 0.5F, 0.5F, 0.75F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Leather-wrapped two-handed grip
+			emitBox(pose, consumer, -0.7F, -1.2F, -0.7F, 0.7F, 3.8F, 0.7F, 0.0F, 0.75F, 0.5F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Heavy broad crossguard with glowing core
+			emitBox(pose, consumer, -3.9F, -3.2F, -1.25F, 3.9F, -1.2F, 1.25F, 0.0F, 0.5F, 0.5F, 0.75F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Massive broad steel greatsword blade with molten fuller
+			emitBox(pose, consumer, -2.2F, -21.5F, -0.52F, 2.2F, -3.2F, 0.52F, 0.0F, 0.0F, 0.5F, 0.5F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Tapered greatsword tip
+			emitBox(pose, consumer, -1.45F, -24.0F, -0.42F, 1.45F, -21.5F, 0.42F, 0.08F, 0.0F, 0.42F, 0.14F, packedLight, packedOverlay, color, posScratch, normScratch);
+		} else {
+			// Animated roaring flame aura fins enveloping the broad blade (rendered full-bright!)
+			float pulse = 1.0F + 0.08F * (float) Math.sin(snapshot.ageInTicks * 0.45D);
+			float sway = 0.07F * (float) Math.cos(snapshot.ageInTicks * 0.35D);
+			float w = 4.3F * pulse;
+			float yTop = -25.8F - 0.8F * pulse;
+			float yBot = -2.8F;
+
+			// Longitudinal flame fin (XY plane, slightly offset front & back)
+			emitDoubleSidedQuad(pose, consumer, -w, yTop, 0.65F + sway, w, yTop, 0.65F + sway, w, yBot, 0.65F, -w, yBot, 0.65F, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+			emitDoubleSidedQuad(pose, consumer, -w, yTop, -0.65F - sway, w, yTop, -0.65F - sway, w, yBot, -0.65F, -w, yBot, -0.65F, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Perpendicular cross flame fin (YZ plane so fire looks volumetric from every viewing angle)
+			float d = 3.2F * pulse;
+			emitDoubleSidedQuad(pose, consumer, sway, yTop, -d, sway, yTop, d, 0.0F, yBot, d, 0.0F, yBot, -d, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+			// Diagonal crossed flame fins
+			float dw = 3.4F * pulse;
+			float dd = 2.4F * pulse;
+			emitDoubleSidedQuad(pose, consumer, -dw, yTop, -dd, dw, yTop, dd, dw, yBot, dd, -dw, yBot, -dd, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+			emitDoubleSidedQuad(pose, consumer, -dw, yTop, dd, dw, yTop, -dd, dw, yBot, -dd, -dw, yBot, dd, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay, color, posScratch, normScratch);
+		}
+	}
+
+	private static void emitBox(
+		PoseStack.Pose pose,
+		VertexConsumer consumer,
+		float x0, float y0, float z0,
+		float x1, float y1, float z1,
+		float u0, float v0, float u1, float v1,
+		int light, int overlay, int color,
+		Vector3f posScratch, Vector3f normScratch
+	) {
+		// Front (+Z), Back (-Z), Right (+X), Left (-X), Top (-Y), Bottom (+Y)
+		emitQuad(pose, consumer, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, 0, 0, -1, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, 1, 0, 0, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, 0, -1, 0, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, 0, 1, 0, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+	}
+
+	private static void emitDoubleSidedQuad(
+		PoseStack.Pose pose,
+		VertexConsumer consumer,
+		float x0, float y0, float z0,
+		float x1, float y1, float z1,
+		float x2, float y2, float z2,
+		float x3, float y3, float z3,
+		float u0, float v0, float u1, float v1,
+		int light, int overlay, int color,
+		Vector3f posScratch, Vector3f normScratch
+	) {
+		emitQuad(pose, consumer, 0, 1, 0, x0, y0, z0, x1, y1, z1, x2, y2, z2, x3, y3, z3, u0, v0, u1, v1, light, overlay, color, posScratch, normScratch);
+		emitQuad(pose, consumer, 0, 1, 0, x1, y1, z1, x0, y0, z0, x3, y3, z3, x2, y2, z2, u1, v0, u0, v1, light, overlay, color, posScratch, normScratch);
+	}
+
+	private static void emitQuad(
+		PoseStack.Pose pose,
+		VertexConsumer consumer,
+		float nxIn, float nyIn, float nzIn,
+		float x0, float y0, float z0,
+		float x1, float y1, float z1,
+		float x2, float y2, float z2,
+		float x3, float y3, float z3,
+		float u0, float v0, float u1, float v1,
+		int light, int overlay, int color,
+		Vector3f posScratch, Vector3f normScratch
+	) {
+		Matrix4f matrix = pose.pose();
+		pose.transformNormal(nxIn, nyIn, nzIn, normScratch);
+		float nx = normScratch.x, ny = normScratch.y, nz = normScratch.z;
+		matrix.transformPosition(x0 * INV_16, y0 * INV_16, z0 * INV_16, posScratch);
+		consumer.addVertex(posScratch.x, posScratch.y, posScratch.z, color, u0, v0, overlay, light, nx, ny, nz);
+		matrix.transformPosition(x1 * INV_16, y1 * INV_16, z1 * INV_16, posScratch);
+		consumer.addVertex(posScratch.x, posScratch.y, posScratch.z, color, u1, v0, overlay, light, nx, ny, nz);
+		matrix.transformPosition(x2 * INV_16, y2 * INV_16, z2 * INV_16, posScratch);
+		consumer.addVertex(posScratch.x, posScratch.y, posScratch.z, color, u1, v1, overlay, light, nx, ny, nz);
+		matrix.transformPosition(x3 * INV_16, y3 * INV_16, z3 * INV_16, posScratch);
+		consumer.addVertex(posScratch.x, posScratch.y, posScratch.z, color, u0, v1, overlay, light, nx, ny, nz);
+	}
+
 	@Nullable
 	private Bone part(String name) {
 		return this.rig.parts.get(name);
@@ -118,8 +261,8 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 			bone.visible = false;
 		}
 
-		this.setVisible("BladeLeftHand", state.armed);
-		this.setVisible("BladeRightHand", state.armed);
+		this.setVisible("BladeLeftHand", state.armed && !state.flame);
+		this.setVisible("BladeRightHand", state.armed && !state.flame);
 		this.setVisible("CoolCar", false);
 		this.setVisible("CoolSunglasses", false);
 		this.setVisible("DigHoeRoot", false);
@@ -216,7 +359,34 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 				leftEar.zRot -= twitch;
 			}
 
-			if (state.armed) {
+			if (state.flame) {
+				float attackSin = (float) Math.sin(state.attack * Math.PI);
+				float stride = (float) Math.sin(state.walkAnimationPos) * state.walkAnimationSpeed * 0.12F;
+				Bone rightArm = this.part("RightArm");
+				if (rightArm != null) {
+					rightArm.setRotation(
+						-1.15F + stride + 1.85F * attackSin,
+						-0.18F - 0.35F * attackSin,
+						0.25F + 0.32F * attackSin
+					);
+				}
+				Bone leftArm = this.part("LeftArm");
+				if (leftArm != null) {
+					leftArm.setRotation(
+						-0.68F - stride * 0.6F - 0.25F * attackSin,
+						0.48F,
+						-0.38F
+					);
+				}
+				Bone upperBody = this.part("UpperBody");
+				if (upperBody != null) {
+					upperBody.yRot += 0.35F * attackSin;
+				}
+				Bone flameHead = this.part("AllHead");
+				if (flameHead != null) {
+					flameHead.xRot += 0.08F;
+				}
+			} else if (state.armed) {
 				float attackSin = (float) Math.sin(state.attack * Math.PI);
 				float stride = (float) Math.sin(state.walkAnimationPos) * state.walkAnimationSpeed * 0.15F;
 				Bone rightArm = this.part("RightArm");
@@ -323,6 +493,7 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 		float xRot,
 		boolean isInWater,
 		boolean metal,
+		boolean flame,
 		boolean armed,
 		boolean sitting,
 		boolean air,
@@ -341,6 +512,7 @@ final class PandaModel extends EntityModel<PandaClient.State> {
 				state.xRot,
 				state.isInWater,
 				state.metal,
+				state.flame,
 				state.armed,
 				state.sitting,
 				state.air,

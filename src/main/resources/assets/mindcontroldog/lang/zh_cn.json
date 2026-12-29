@@ -72,5 +72,12 @@
   "tooltip.mindcontroldog.humanity.effect": "持有后异鼠不会偷窃你的物品，并会主动攻击攻击你的生物",
   "message.mindcontroldog.yi_shu.stole": "[异鼠] 偷走了你的 %s，正在疯狂逃跑！",
   "message.mindcontroldog.yi_shu.trade_need": "<异鼠> 需要 %s 个哈哈币才能兑换 1 个“人性”（当前持有 %s/%s）",
-  "message.mindcontroldog.yi_shu.trade_success": "<异鼠> 交易成功！你获得了“人性”！"
+  "message.mindcontroldog.yi_shu.trade_success": "<异鼠> 交易成功！你获得了“人性”！",
+  "item.mindcontroldog.flame_greatsword": "火焰大剑",
+  "tooltip.mindcontroldog.flame_greatsword.desc": "14 点攻击力，自带火焰特效与火焰附加；由杀傻逼形态熊喵喵掉落",
+  "message.mindcontroldog.panda.form.normal": "普通形态",
+  "message.mindcontroldog.panda.form.metal": "硬汉形态",
+  "message.mindcontroldog.panda.form.flame": "杀傻逼形态",
+  "message.mindcontroldog.panda.switched": "[熊喵喵] 已切换为：%s",
+  "message.mindcontroldog.panda.no_other_form": "[熊喵喵] 尚未解锁其他形态（铁块解锁硬汉形态，岩浆块解锁杀傻逼形态；潜行+空手右键可坐下）"
 }

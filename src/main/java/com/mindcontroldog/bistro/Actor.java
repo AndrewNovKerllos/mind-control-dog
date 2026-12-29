@@ -243,6 +243,9 @@ public class Actor extends PathfinderMob {
 	}
 
 	private boolean prey(LivingEntity target) {
+		if (target instanceof com.mindcontroldog.entity.YiShuEntity) {
+			return true;
+		}
 		if (this.getType() == Bistro.BOSS) {
 			return target instanceof Player || target instanceof ShandongPersonEntity;
 		}
