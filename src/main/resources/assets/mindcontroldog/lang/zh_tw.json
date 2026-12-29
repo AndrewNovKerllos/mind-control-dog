@@ -79,5 +79,9 @@
   "message.mindcontroldog.panda.form.metal": "硬漢形態",
   "message.mindcontroldog.panda.form.flame": "殺傻逼形態",
   "message.mindcontroldog.panda.switched": "[熊喵喵] 已切換為：%s",
-  "message.mindcontroldog.panda.no_other_form": "[熊喵喵] 尚未解鎖其他形態（鐵塊解鎖硬漢形態，岩漿塊解鎖殺傻逼形態；潛行+空手右鍵可坐下）"
+  "message.mindcontroldog.panda.no_other_form": "[熊喵喵] 尚未解鎖其他形態（鐵塊解鎖硬漢形態，岩漿塊解鎖殺傻逼形態；潛行+空手右鍵可坐下）",
+  "entity.mindcontroldog.blade_dog": "刀盾狗",
+  "item.mindcontroldog.blade_dog_spawn_egg": "刀盾狗生怪蛋",
+  "item.mindcontroldog.dog_knife": "刀盾狗的刀",
+  "item.mindcontroldog.dog_shield": "刀盾狗的盾"
 }

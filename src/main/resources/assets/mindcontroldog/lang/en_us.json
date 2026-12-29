@@ -79,5 +79,9 @@
   "message.mindcontroldog.panda.form.metal": "Hardman Form",
   "message.mindcontroldog.panda.form.flame": "Kill-Fool Form",
   "message.mindcontroldog.panda.switched": "[Xiong Miao Miao] Switched to: %s",
-  "message.mindcontroldog.panda.no_other_form": "[Xiong Miao Miao] No other forms unlocked yet (Iron Block: Hardman, Magma Block: Kill-Fool; Sneak + bare-hand right-click to sit)"
+  "message.mindcontroldog.panda.no_other_form": "[Xiong Miao Miao] No other forms unlocked yet (Iron Block: Hardman, Magma Block: Kill-Fool; Sneak + bare-hand right-click to sit)",
+  "entity.mindcontroldog.blade_dog": "Blade Dog",
+  "item.mindcontroldog.blade_dog_spawn_egg": "Blade Dog Spawn Egg",
+  "item.mindcontroldog.dog_knife": "Blade Dog’s Knife",
+  "item.mindcontroldog.dog_shield": "Blade Dog’s Shield"
 }
