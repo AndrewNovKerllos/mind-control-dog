@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_block"
+          }
+        ]
+      }
+    },
+    "made": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "mindcontroldog:golden_python"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gold",
+      "made"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mindcontroldog:golden_python"
+    ]
+  }
+}
