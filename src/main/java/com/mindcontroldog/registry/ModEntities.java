@@ -4,8 +4,12 @@ import com.mindcontroldog.MindControlDogMod;
 import com.mindcontroldog.entity.MindControlDogEntity;
 import com.mindcontroldog.entity.ShandongPersonEntity;
 import com.mindcontroldog.entity.TanZhanEntity;
+import com.mindcontroldog.entity.YiShuEntity;
 import com.mindcontroldog.entity.ZhangChenyuEntity;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +17,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
 	public static final Identifier MIND_CONTROL_DOG_ID = MindControlDogMod.id("mind_control_dog");
@@ -30,6 +37,10 @@ public final class ModEntities {
 	public static final Identifier SHANDONG_PERSON_ID = MindControlDogMod.id("shandong_person");
 	public static final ResourceKey<EntityType<?>> SHANDONG_PERSON_KEY =
 		ResourceKey.create(Registries.ENTITY_TYPE, SHANDONG_PERSON_ID);
+
+	public static final Identifier YI_SHU_ID = MindControlDogMod.id("yi_shu");
+	public static final ResourceKey<EntityType<?>> YI_SHU_KEY =
+		ResourceKey.create(Registries.ENTITY_TYPE, YI_SHU_ID);
 
 	public static final EntityType<MindControlDogEntity> MIND_CONTROL_DOG = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE,
@@ -71,6 +82,26 @@ public final class ModEntities {
 			.build(SHANDONG_PERSON_KEY)
 	);
 
+	public static final EntityType<YiShuEntity> YI_SHU = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		YI_SHU_ID,
+		FabricEntityType.Builder.createMob(
+				YiShuEntity::new,
+				MobCategory.CREATURE,
+				mob -> mob
+					.defaultAttributes(YiShuEntity::createAttributes)
+					.spawnPlacement(
+						SpawnPlacementTypes.ON_GROUND,
+						Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+						YiShuEntity::canSpawnHere
+					)
+			)
+			.sized(0.75F, 1.56F)
+			.eyeHeight(1.32F)
+			.clientTrackingRange(10)
+			.build(YI_SHU_KEY)
+	);
+
 	private ModEntities() {
 	}
 
@@ -79,5 +110,13 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(TAN_ZHAN, TanZhanEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ZHANG_CHENYU, ZhangChenyuEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SHANDONG_PERSON, ShandongPersonEntity.createAttributes());
+		BiomeModifications.addSpawn(
+			BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.MEADOW, Biomes.WINDSWEPT_HILLS),
+			MobCategory.CREATURE,
+			YI_SHU,
+			5,
+			1,
+			1
+		);
 	}
 }

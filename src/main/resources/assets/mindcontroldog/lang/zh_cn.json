@@ -62,5 +62,15 @@
   "item.mindcontroldog.ming_mao_spawn_egg": "茗猫刷怪蛋",
   "effect.mindcontroldog.frost": "寒霜",
   "block.mindcontroldog.empty_plate": "空盘",
-  "block.mindcontroldog.plated_curry": "盘装咖喱"
+  "block.mindcontroldog.plated_curry": "盘装咖喱",
+  "entity.mindcontroldog.yi_shu": "异鼠",
+  "item.mindcontroldog.haha_coin": "哈哈币",
+  "item.mindcontroldog.humanity": "人性",
+  "item.mindcontroldog.yi_shu_spawn_egg": "异鼠刷怪蛋",
+  "subtitles.mindcontroldog.yi_shu_laugh": "异鼠奸笑",
+  "tooltip.mindcontroldog.haha_coin.use": "手持可吸引异鼠靠近且不触发偷窃；右键异鼠可用 64 个兑换 1 个“人性”",
+  "tooltip.mindcontroldog.humanity.effect": "持有后异鼠不会偷窃你的物品，并会主动攻击攻击你的生物",
+  "message.mindcontroldog.yi_shu.stole": "[异鼠] 偷走了你的 %s，正在疯狂逃跑！",
+  "message.mindcontroldog.yi_shu.trade_need": "<异鼠> 需要 %s 个哈哈币才能兑换 1 个“人性”（当前持有 %s/%s）",
+  "message.mindcontroldog.yi_shu.trade_success": "<异鼠> 交易成功！你获得了“人性”！"
 }

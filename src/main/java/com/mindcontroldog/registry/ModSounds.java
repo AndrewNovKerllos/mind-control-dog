@@ -15,6 +15,14 @@ public final class ModSounds {
 		SoundEvent.createVariableRangeEvent(BOPI_LAOMAMA_JIGAZI_ID)
 	);
 
+	public static final Identifier YI_SHU_LAUGH_ID = MindControlDogMod.id("yi_shu_laugh");
+
+	public static final SoundEvent YI_SHU_LAUGH = Registry.register(
+		BuiltInRegistries.SOUND_EVENT,
+		YI_SHU_LAUGH_ID,
+		SoundEvent.createVariableRangeEvent(YI_SHU_LAUGH_ID)
+	);
+
 	private ModSounds() {
 	}
 

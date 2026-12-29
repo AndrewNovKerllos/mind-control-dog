@@ -5,6 +5,7 @@ import com.mindcontroldog.client.model.ShandongPersonModel;
 import com.mindcontroldog.client.render.MindControlDogRenderer;
 import com.mindcontroldog.client.render.ShandongPersonRenderer;
 import com.mindcontroldog.client.render.TanZhanRenderer;
+import com.mindcontroldog.client.render.YiShuRenderer;
 import com.mindcontroldog.client.render.ZhangChenyuRenderer;
 import com.mindcontroldog.registry.ModEntities;
 import com.mindcontroldog.registry.ModParticles;
@@ -49,6 +50,11 @@ public class MindControlDogClient implements ClientModInitializer {
 			BuiltInClientRegistries.ENTITY_RENDERER,
 			ModEntities.SHANDONG_PERSON,
 			ShandongPersonRenderer::new
+		);
+		EntityRenderers.register(
+			BuiltInClientRegistries.ENTITY_RENDERER,
+			ModEntities.YI_SHU,
+			YiShuRenderer::new
 		);
 	}
 }

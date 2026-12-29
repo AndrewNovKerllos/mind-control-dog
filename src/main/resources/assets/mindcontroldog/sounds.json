@@ -4,5 +4,11 @@
     "sounds": [
       "mindcontroldog:bopi_laomama_jigazi"
     ]
+  },
+  "yi_shu_laugh": {
+    "subtitle": "subtitles.mindcontroldog.yi_shu_laugh",
+    "sounds": [
+      "mindcontroldog:yi_shu_laugh"
+    ]
   }
 }

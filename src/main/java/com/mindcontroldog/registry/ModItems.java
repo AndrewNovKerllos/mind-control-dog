@@ -4,8 +4,10 @@ import com.mindcontroldog.MindControlDogMod;
 import com.mindcontroldog.item.MindControlDeviceItem;
 import com.mindcontroldog.item.RedSausageItem;
 import com.mindcontroldog.item.ScallionWrapItem;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +22,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 public final class ModItems {
 	public static final Identifier MIND_CONTROL_DEVICE_ID = MindControlDogMod.id("mind_control_device");
@@ -34,6 +38,14 @@ public final class ModItems {
 	public static final Identifier SCALLION_WRAP_ID = MindControlDogMod.id("scallion_wrap");
 	public static final ResourceKey<Item> SCALLION_WRAP_KEY =
 		ResourceKey.create(Registries.ITEM, SCALLION_WRAP_ID);
+
+	public static final Identifier HAHA_COIN_ID = MindControlDogMod.id("haha_coin");
+	public static final ResourceKey<Item> HAHA_COIN_KEY =
+		ResourceKey.create(Registries.ITEM, HAHA_COIN_ID);
+
+	public static final Identifier HUMANITY_ID = MindControlDogMod.id("humanity");
+	public static final ResourceKey<Item> HUMANITY_KEY =
+		ResourceKey.create(Registries.ITEM, HUMANITY_ID);
 
 	public static final Identifier ASUS_TIANXUAN_LAPTOP_ID = ModBlocks.ASUS_TIANXUAN_LAPTOP_ID;
 	public static final ResourceKey<Item> ASUS_TIANXUAN_LAPTOP_KEY =
@@ -54,6 +66,10 @@ public final class ModItems {
 	public static final Identifier SHANDONG_PERSON_SPAWN_EGG_ID = MindControlDogMod.id("shandong_person_spawn_egg");
 	public static final ResourceKey<Item> SHANDONG_PERSON_SPAWN_EGG_KEY =
 		ResourceKey.create(Registries.ITEM, SHANDONG_PERSON_SPAWN_EGG_ID);
+
+	public static final Identifier YI_SHU_SPAWN_EGG_ID = MindControlDogMod.id("yi_shu_spawn_egg");
+	public static final ResourceKey<Item> YI_SHU_SPAWN_EGG_KEY =
+		ResourceKey.create(Registries.ITEM, YI_SHU_SPAWN_EGG_ID);
 
 	public static final Identifier MIND_CONTROL_DOG_TAB_ID = MindControlDogMod.id("mind_control_dog");
 	public static final ResourceKey<CreativeModeTab> MIND_CONTROL_DOG_TAB_KEY =
@@ -90,6 +106,54 @@ public final class ModItems {
 				.food(ScallionWrapItem.FOOD_PROPERTIES, Consumables.DEFAULT_FOOD)
 				.rarity(Rarity.UNCOMMON)
 		)
+	);
+
+	public static final Item HAHA_COIN = Registry.register(
+		BuiltInRegistries.ITEM,
+		HAHA_COIN_ID,
+		new Item(
+			new Item.Properties()
+				.setId(HAHA_COIN_KEY)
+				.stacksTo(64)
+				.rarity(Rarity.UNCOMMON)
+		) {
+			@Override
+			public void appendHoverText(
+				ItemStack stack,
+				TooltipContext context,
+				TooltipDisplay tooltipDisplay,
+				Consumer<Component> tooltipAdder,
+				TooltipFlag flag
+			) {
+				tooltipAdder.accept(
+					Component.translatable("tooltip.mindcontroldog.haha_coin.use").withStyle(ChatFormatting.GOLD)
+				);
+			}
+		}
+	);
+
+	public static final Item HUMANITY = Registry.register(
+		BuiltInRegistries.ITEM,
+		HUMANITY_ID,
+		new Item(
+			new Item.Properties()
+				.setId(HUMANITY_KEY)
+				.stacksTo(1)
+				.rarity(Rarity.RARE)
+		) {
+			@Override
+			public void appendHoverText(
+				ItemStack stack,
+				TooltipContext context,
+				TooltipDisplay tooltipDisplay,
+				Consumer<Component> tooltipAdder,
+				TooltipFlag flag
+			) {
+				tooltipAdder.accept(
+					Component.translatable("tooltip.mindcontroldog.humanity.effect").withStyle(ChatFormatting.AQUA)
+				);
+			}
+		}
 	);
 
 	public static final Item ASUS_TIANXUAN_LAPTOP = Registry.register(
@@ -148,6 +212,17 @@ public final class ModItems {
 		)
 	);
 
+	public static final Item YI_SHU_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		YI_SHU_SPAWN_EGG_ID,
+		new SpawnEggItem(
+			new Item.Properties()
+				.setId(YI_SHU_SPAWN_EGG_KEY)
+				.spawns(ModEntities.YI_SHU)
+				.dispensed(DispenseBehaviorIds.SPAWN_EGG)
+		)
+	);
+
 	public static final CreativeModeTab MIND_CONTROL_DOG_TAB = Registry.register(
 		BuiltInRegistries.CREATIVE_MODE_TAB,
 		MIND_CONTROL_DOG_TAB_KEY,
@@ -158,11 +233,14 @@ public final class ModItems {
 				output.accept(MIND_CONTROL_DEVICE);
 				output.accept(RED_SAUSAGE);
 				output.accept(SCALLION_WRAP);
+				output.accept(HAHA_COIN);
+				output.accept(HUMANITY);
 				output.accept(ASUS_TIANXUAN_LAPTOP);
 				output.accept(MIND_CONTROL_DOG_SPAWN_EGG);
 				output.accept(TAN_ZHAN_SPAWN_EGG);
 				output.accept(ZHANG_CHENYU_SPAWN_EGG);
 				output.accept(SHANDONG_PERSON_SPAWN_EGG);
+				output.accept(YI_SHU_SPAWN_EGG);
 			})
 			.build()
 	);
@@ -180,6 +258,11 @@ public final class ModItems {
 				entries.accept(RED_SAUSAGE);
 				entries.accept(SCALLION_WRAP);
 			});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+			.register(entries -> {
+				entries.accept(HAHA_COIN);
+				entries.accept(HUMANITY);
+			});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 			.register(entries -> entries.accept(ASUS_TIANXUAN_LAPTOP));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
@@ -188,6 +271,7 @@ public final class ModItems {
 				entries.accept(TAN_ZHAN_SPAWN_EGG);
 				entries.accept(ZHANG_CHENYU_SPAWN_EGG);
 				entries.accept(SHANDONG_PERSON_SPAWN_EGG);
+				entries.accept(YI_SHU_SPAWN_EGG);
 			});
 	}
 }

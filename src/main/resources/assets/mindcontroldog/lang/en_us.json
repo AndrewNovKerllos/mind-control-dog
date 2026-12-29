@@ -62,5 +62,15 @@
   "item.mindcontroldog.ming_mao_spawn_egg": "茗猫刷怪蛋",
   "effect.mindcontroldog.frost": "寒霜",
   "block.mindcontroldog.empty_plate": "空盘",
-  "block.mindcontroldog.plated_curry": "盘装咖喱"
+  "block.mindcontroldog.plated_curry": "盘装咖喱",
+  "entity.mindcontroldog.yi_shu": "Yi Shu",
+  "item.mindcontroldog.haha_coin": "Haha Coin",
+  "item.mindcontroldog.humanity": "Humanity",
+  "item.mindcontroldog.yi_shu_spawn_egg": "Yi Shu Spawn Egg",
+  "subtitles.mindcontroldog.yi_shu_laugh": "Yi Shu laughs",
+  "tooltip.mindcontroldog.haha_coin.use": "Hold to attract Yi Shu without being robbed; Right-click Yi Shu with 64 coins to trade for Humanity",
+  "tooltip.mindcontroldog.humanity.effect": "Carrying stops Yi Shu from stealing and makes it attack mobs that attack you",
+  "message.mindcontroldog.yi_shu.stole": "[Yi Shu] Stole your %s and is sprinting away!",
+  "message.mindcontroldog.yi_shu.trade_need": "<Yi Shu> Need %s Haha Coins to trade for 1 Humanity (currently %s/%s)",
+  "message.mindcontroldog.yi_shu.trade_success": "<Yi Shu> Trade complete! You received Humanity!"
 }

@@ -79,6 +79,7 @@ public class Actor extends PathfinderMob {
 	private boolean called;
 	private ServerBossEvent bar;
 	private Player patron;
+	private int lastPatronAttackTick = -1;
 
 	public Actor(EntityType<? extends Actor> type, Level level) {
 		super(type, level);
@@ -272,6 +273,12 @@ public class Actor extends PathfinderMob {
 				&& (other.patron == this.patron || this.patron.getUUID().equals(other.owner)))) {
 			return false;
 		}
+		if (this.getType() == Bistro.GUARD
+			&& this.owner != null
+			&& target == this.patron.getLastHurtMob()
+			&& this.patron.tickCount - this.patron.getLastHurtMobTimestamp() < 200) {
+			return true;
+		}
 		return (target == this.patron.getLastHurtByMob()
 				&& this.patron.tickCount - this.patron.getLastHurtByMobTimestamp() < 160)
 			|| (target instanceof Mob mob && mob.getTarget() == this.patron);
@@ -389,6 +396,27 @@ public class Actor extends PathfinderMob {
 					&& proj.getDeltaMovement().dot(this.position().subtract(proj.position())) > 0.12D) {
 					this.raise(proj);
 					break;
+				}
+			}
+		}
+		if (this.getType() == Bistro.GUARD && this.owner != null) {
+			if (this.patron == null || !this.patron.isAlive()) {
+				this.patron = level.getEntity(this.owner) instanceof Player p ? p : null;
+			}
+			if (this.patron != null && this.patron.isAlive()) {
+				LivingEntity victim = this.patron.getLastHurtMob();
+				int attackTick = this.patron.getLastHurtMobTimestamp();
+				if (victim != null
+					&& attackTick > 0
+					&& attackTick != this.lastPatronAttackTick
+					&& this.patron.tickCount - attackTick <= 200
+					&& victim != this.patron
+					&& !(victim instanceof Actor other
+						&& (other.patron == this.patron || this.patron.getUUID().equals(other.owner)))
+					&& this.canAttack(victim)
+					&& this.distanceToSqr(victim) < 2304.0D) {
+					this.lastPatronAttackTick = attackTick;
+					this.hunt(victim);
 				}
 			}
 		}
