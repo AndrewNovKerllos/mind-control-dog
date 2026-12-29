@@ -3,7 +3,7 @@
 	"id": "mindcontroldog",
 	"version": "${version}",
 	"name": "脑控狗 (Mind Control Dog)",
-	"description": "添加生物“熊喵喵”、“脑控狗”、“谈战”、“张宸宇”、“山洞人”、“异鼠”，物品“施巴马”、“脑控装置”、“红肠”、“大葱卷饼”、“哈哈币”、“人性”、“火焰大剑”，以及功能方块“华硕天选壁垒7pro”。 新增67餐厅、杨宇杰、茗猫和汪警卫。 新增刀盾狗和刀盾装备，更新哈哈币与冰冻攻击。 新增灭建国、无限手套和黄金巨蟒。 新增心灵宝石、棍木与灭建国奥义。",
+	"description": "添加生物“熊喵喵”、“脑控狗”、“谈战”、“张宸宇”、“山洞人”、“异鼠”，物品“施巴马”、“脑控装置”、“红肠”、“大葱卷饼”、“哈哈币”、“人性”、“火焰大剑”，以及功能方块“华硕天选壁垒7pro”。 新增67餐厅、杨宇杰、茗猫和汪警卫。 新增刀盾狗和刀盾装备，更新哈哈币与冰冻攻击。 新增灭建国、无限手套和黄金巨蟒。 新增心灵宝石、棍木与灭建国奥义。 并入云音响与随身云音响（支持网易云音乐 3D 空间流式播放）。",
 	"authors": [
 		"ZER0.&Wldmts1"
 	],
@@ -16,14 +16,16 @@
 			"com.mindcontroldog.PandaPack",
 			"com.mindcontroldog.bistro.Bistro",
 			"com.mindcontroldog.arsenal.Arsenal",
-			"com.mindcontroldog.titan.TitanPack"
+			"com.mindcontroldog.titan.TitanPack",
+			"com.mindcontroldog.cloudspeaker.CloudSpeakerPack"
 		],
 		"client": [
 			"com.mindcontroldog.client.MindControlDogClient",
 			"com.mindcontroldog.client.PandaClient",
 			"com.mindcontroldog.bistro.DiningClient",
 			"com.mindcontroldog.arsenal.DogClient",
-			"com.mindcontroldog.titan.TitanClient"
+			"com.mindcontroldog.titan.TitanClient",
+			"com.mindcontroldog.cloudspeaker.client.CloudSpeakerClient"
 		]
 	},
 	"mixins": [

@@ -4,6 +4,7 @@ plugins {
 }
 
 repositories {
+	mavenCentral()
 }
 
 loom {
@@ -21,6 +22,13 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Pure-Java MPEG Layer 1/2/3 (MP3) decoder bundled as Jar-in-Jar via Fabric Loom
+	implementation "javazoom:jlayer:${project.jlayer_version}"
+	include "javazoom:jlayer:${project.jlayer_version}"
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 processResources {
@@ -35,6 +43,10 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 	it.options.encoding = "UTF-8"
+}
+
+tasks.withType(Test).configureEach {
+	useJUnitPlatform()
 }
 
 java {
